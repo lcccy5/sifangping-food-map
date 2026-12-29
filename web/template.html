@@ -1,0 +1,267 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ · 家乡美食地图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202d2b;background:#f7f5ee;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}a{color:var(--main);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:"Noto Serif SC","Songti SC",SimSun,serif}h2{font-weight:800;font-size:23px;line-height:1.5;color:var(--main)}.wrap{width:min(1310px,95%);margin:auto}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.top{height:58px;font-weight:700;color:var(--main)}.top b{letter-spacing:.12em}.top a{text-decoration:none;font-size:13px;margin-left:18px}.top a:hover,a:hover{text-decoration:underline}.seal{background:var(--accent);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;color:white;margin-right:10px}
+header{display:grid;grid-template-columns:44% 56%;background:var(--main);color:#fff7db;min-height:195px;overflow:hidden;border-radius:5px}.hero{padding:28px 18px 28px 34px;align-self:center}.kicker{font-weight:bold;font-size:13px;letter-spacing:.15em;opacity:.93}header h1{font-size:clamp(27px,2.68vw,42px);line-height:1.4;letter-spacing:.03em;margin:10px 0 12px}header p{color:white;font-size:15px;max-width:32em}header img{width:100%;height:100%;object-fit:cover}figure{margin:0;position:relative}figcaption{font-size:10px;color:#fff;background:#121b1abb;padding:2px 7px;position:absolute;right:7px;bottom:6px;border-radius:3px}.controls{display:grid;grid-template-columns:2.1fr 1fr 1.2fr 1fr auto;gap:17px;padding:17px 0 12px;align-items:end}.controls label{display:grid;gap:5px;font-size:12px;font-weight:700;color:#435651}.controls input,.controls select,.btn{border:1px solid #cdcfc3;background:#fffef9;border-radius:5px;font-size:14px;min-width:0;width:100%;height:39px;padding:0 10px;font-weight:500}.btn{color:var(--main);font-weight:bold;white-space:nowrap}.btn:hover,.switch button:hover{background:#e6e7df}.primary,.switch .on,.primary:hover,.switch .on:hover{background:var(--main);color:white;border-color:var(--main)}.micro{font-size:12px;color:#59635f}.notice{margin-bottom:14px;font-size:13px;color:#515e59}.notice b,.accent{color:var(--accent)}.board{display:grid;grid-template-columns:1fr 36%;gap:15px;align-items:stretch}.panel{border:1px solid #d6d8cd;border-radius:7px;background:#fffef9;min-width:0;overflow:hidden}.bar{padding:14px 19px}.switch{display:flex;gap:3px;background:#efeee7;border-radius:6px;padding:3px;flex-wrap:wrap}.switch button{font-size:13px;padding:5px 12px;border-radius:4px}.map{position:relative;border-block:1px solid #d6d8cd;background-color:#e9ede2;background-image:linear-gradient(#b2c6bb51 1px,transparent 1px),linear-gradient(90deg,#b2c6bb51 1px,transparent 1px);background-size:38px 38px;overflow:hidden}.map svg{display:block;width:100%;height:392px;font-family:"Microsoft YaHei",sans-serif;touch-action:pan-y}.point{cursor:pointer;outline-offset:-2px}.point:hover circle:last-of-type,.point:focus circle:last-of-type{stroke:#f1bc51;stroke-width:4}.guide{padding:14px 19px}.guide p{font-size:13px;line-height:1.8;margin-top:5px}.path{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.step{font-size:14px;font-weight:bold;color:var(--accent);padding:0;text-align:left}.path span{font-size:13px;color:#6c7671}.pin{background:var(--main);color:white;display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;font-size:12px;flex-shrink:0;font-weight:700}.list{overflow-y:auto;max-height:530px;scrollbar-width:thin}.shop{display:block;width:100%;text-align:left;padding:15px 17px;font-size:14px;border-top:1px solid #e1e2d9;border-left:4px solid transparent}.shop:hover{background:#f1f3ed}.shop.focus{border-left-color:var(--accent);background:#fbf1e2}.shop.focus .pin{background:var(--accent)}.shop h3{font-size:16px;line-height:1.45;flex:1}.shop p{margin-top:5px}.score{font:700 23px Georgia;color:var(--accent)}.shop .row{gap:9px}.big{margin:16px 0;padding:22px 24px}.detail{text-align:left;display:grid;grid-template-columns:1.2fr 1fr;gap:25px}.detail p{margin:7px 0}.tag{font-size:13px;font-weight:bold;letter-spacing:.08em;color:var(--accent);margin-bottom:5px}.price{font-weight:700;color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:15px;margin-top:12px;font-size:14px}.parts{font-size:13px;display:flex;gap:10px;flex-wrap:wrap;margin:7px 0}.gauge{height:8px;overflow:hidden;display:flex;border-radius:4px;background:#e1e6e1}.gauge span{display:block}.stories{display:grid;gap:25px;grid-template-columns:1fr 1fr 1fr;margin:14px 0}.stories article{border-top:2px solid var(--main);padding-top:14px}.stories p{margin:8px 0}.stories a{font-size:12px}.stories h3{font-size:17px}.muted{color:#52615c}.empty{padding:22px}.small{font-size:13px}.mapnote{padding:6px 17px;font-size:12px;background:#faf9f2;color:#4d5a53}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:7px 12px;border-bottom:1px solid #e3e4da}tr:last-child{font-weight:bold;color:var(--main)}td:first-child,th:first-child{text-align:left}summary{cursor:pointer;font-weight:bold;color:var(--main)}footer{padding:0 0 27px}#detail{scroll-margin-top:14px}
+@media(max-width:950px){.board{grid-template-columns:1fr}.controls{grid-template-columns:2fr 1fr 1fr}.list{max-height:330px}.stories{grid-template-columns:1fr 1fr}.bar{padding:12px 14px}.controls label:first-child{grid-column:span 2}.detail{gap:14px}.top a{margin-left:10px}}
+@media(max-width:660px){.wrap{width:93%}header{display:flex;flex-direction:column}.hero{padding:18px 19px;width:100%}header img{display:block;height:auto}header h1{font-size:26px;margin:5px 0 6px}header p{font-size:13px}.top{height:47px;font-size:13px}.top a{font-size:12px;margin-left:4px}.top nav a:first-child{display:none}.controls{grid-template-columns:1fr 1fr;gap:9px;padding:12px 0}.controls label:first-child{grid-column:span 2}.detail,.stories{grid-template-columns:1fr}.board .bar{flex-wrap:wrap;gap:5px}.big{padding:14px}.guide{padding:12px}.switch button{font-size:12px;padding:5px 9px}.map svg{height:330px}h2{font-size:20px}.notice{font-size:12px}.mapnote{padding:6px 12px}.path{gap:5px}.stories{gap:14px}.seal{width:23px;height:23px;margin-right:5px}.list{max-height:340px}.score{font-size:21px}}@media print{.controls,nav,.switch,.list{display:none}body{background:white}.board{display:block}.board>section:last-child{display:none}.panel{break-inside:avoid}header{print-color-adjust:exact}.wrap{width:100%}}
+
+.board .bar{flex-wrap:wrap}
+.controls label,.board>section,.hero,.stories>*{min-width:0}
+.controls select{max-width:100%}
+.notice{overflow-wrap:anywhere}
+.notice .pending{display:inline-block;max-width:100%;margin-left:6px;color:#744722;background:#f6e9d3;font-size:12px;padding:1px 7px;border-radius:3px;font-weight:600}
+.path>b{background:var(--main);color:white;font-size:13px;border-radius:4px;padding:3px 9px;white-space:nowrap}
+.path .reserve{font-size:12px;font-weight:bold;color:var(--main)}
+.path .reserve.tight{color:var(--accent)}
+.guide p{color:#45554b}
+.guide .path+p{margin-top:9px}
+.map .point:focus-visible circle{stroke:#ca8222;stroke-width:4px}
+.mapnote a{display:inline-block}
+@media(max-width:660px){
+ .notice .pending{display:block;width:fit-content;margin:3px 0 0}
+ .notice b{display:block}
+ .mapnote{line-height:1.7}
+}
+@media(max-width:375px){
+ .top{height:auto;min-height:47px;gap:4px;flex-wrap:wrap;padding:5px 0}
+ .top nav{margin-left:auto;white-space:nowrap}
+ .top b{letter-spacing:0}
+ .wrap{width:94%}
+ .board .bar{padding:11px}
+ .switch button{padding:5px 6px}
+ .switch{gap:2px}
+ .controls select{padding:0 3px}
+}
+</style></head>
+<body><main class="wrap">
+<div class="top"><b><span class="seal">湘</span>家乡美食地图</b><nav><a href="#explore">选口味</a><a href="#local">读风物</a><a href="#eval">看实验</a><a href="verify.html">核验记录 ↗</a></nav></div>
+<header><div class="hero"><div class="kicker" id="place"></div><h1>@@TITLE@@</h1><p id="sub"></p></div><figure><img src="data:image/jpeg;base64,@@SCENE@@" alt="本地饮食主题创作插画"><figcaption>AI 插画 · 非实景</figcaption></figure></header>
+<section class="controls" id="explore">
+<label>想吃什么<select id="profile"></select></label><label>人均上限（元）<input id="budget" type="number" min="1" max="2000" step="1"></label>
+<label>能接受的最高辣度<select id="heat"><option value="0">不辣</option><option value="1">微辣</option><option value="2">中辣</option><option value="3">重辣</option></select></label>
+<label>片区<select id="zone"><option value="">全部片区</option></select></label>
+<button class="btn primary" id="reset">恢复默认</button></section>
+<form id="newq" style="display:none;gap:8px;margin-bottom:11px;align-items:center;flex-wrap:wrap">
+<input aria-label="新口味" id="newtext" required maxlength="200" placeholder="写下口味，例如想吃有锅气的炒粉。预算和辣度以上方为准" style="flex:1;min-width:210px;padding:9px 12px;border-radius:5px;border:1px solid #ccc">
+<button class="btn primary" style="width:auto" id="ask">本地模型推荐</button><span role="status" id="message" class="micro"></span></form>
+<div class="micro" style="margin:0 0 10px"><label style="color:var(--main);font-weight:bold;cursor:pointer"><input type="checkbox" id="noDessert" checked> 应用默认品类排除条件</label>　请按实际菜单确认菜品及配料。</div>
+<div id="reviewFilter" hidden style="margin-bottom:9px;font-size:13px;color:#395951"><label style="cursor:pointer"><input type="checkbox" id="verifiedOnly"> 仅推荐人工核验两项一致的店</label>　<span id="verifiedCount"></span>　<span>本页与核验表联动，全部点位仍供查阅。</span></div>
+<div class="notice" id="brief" aria-live="polite"></div>
+<div class="board">
+<section class="panel"><div class="row bar"><h2 id="maptitle">美食路线</h2><div class="switch"><button id="walk">主题路线</button><button id="auto">按预算组合</button><button id="all">全部点位</button></div></div>
+<div class="map" id="map"></div><div class="mapnote"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a>　底图仅覆盖部分街区。虚线标示游览顺序，直线距离仅供比较，步行请另查导航。</div><div id="guide" class="guide"></div>
+</section>
+<section class="panel"><div class="row bar"><h2 id="ranktitle"></h2><span class="micro">综合匹配分 / 100</span></div><div id="list" class="list"></div></section></div>
+<section class="panel big detail" id="detail"></section>
+<section id="local" class="panel big"><div class="tag">风物笔记</div><h2 id="chapter"></h2><p id="culture" class="muted" style="margin-top:7px"></p><div class="stories" id="stories"></div><details><summary>展开地方资料与出处</summary><div id="refs"></div></details></section>
+<section class="panel big" id="eval"><h2>推荐结果经得起比较吗？</h2><p class="muted small">分别用直接需求和间接描述做离线对照，统一先筛预算和辣度。原融合用模型品类，融合优先看食材与类别是否匹配。下表为完整资料集的回测，筛选和核验记录不会改变历史实验。</p><div id="stats" class="scroll"></div><p class="micro">首位命中看第一家是否相关，前三命中看前三家是否至少有一家相关。nDCG@3 给排在前面的相关店更高权重。所有数据仅限课程研究。</p></section>
+<footer class="micro" id="foot"></footer></main>
+<script>
+'use strict';
+const D=@@PAYLOAD@@, C=D.ctx, S=D.shops, Q=D.profiles, $=x=>document.getElementById(x),H=['不辣','微辣','中辣','重辣'];
+const esc=t=>String(t).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const link=(url,t)=>/^https?:\/\//.test(url)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(t)+' ↗</a>':'';
+let mode='walk',cur,rows=[],route=[],p,b,h,allById=Object.fromEntries(S.map(s=>[s.id,s]));
+document.documentElement.style.setProperty('--main',C.color);document.documentElement.style.setProperty('--accent',C.accent);
+$('place').textContent=C.place+'　/　'+C.area;$('sub').textContent=C.subtitle;
+const presetCount=Q.length;
+Q.forEach((q,i)=>$('profile').add(new Option(q.label+'　'+q.budget+' 元 / '+H[q.heat],i)));
+[...new Set(S.map(s=>s.zone))].forEach(z=>$('zone').add(new Option(z,z)));
+function dist(s,t){const r=Math.PI/180;return 12742*Math.asin(Math.sqrt(Math.sin((s.lat-t.lat)*r/2)**2+Math.cos(s.lat*r)*Math.cos(t.lat*r)*Math.sin((s.lon-t.lon)*r/2)**2))}
+const km=d=>d<1?Math.round(d*1000)+' 米':d.toFixed(1)+' 公里';
+let cleared=new Set(),conflicts=new Set();
+const strictMode=()=>$('verifiedOnly').checked;
+const eligible=s=>!conflicts.has(s.id)&&(!strictMode()||cleared.has(s.id));
+function refreshReview(summary){
+ cleared=new Set(summary.ok);conflicts=new Set(summary.diff);
+ $('verifiedCount').textContent='两项一致 '+cleared.size+' / '+S.length+' 家　有差异 '+conflicts.size+' 家';
+ if(mode==='walk'&&C.walk.some(id=>!eligible(allById[id])))mode='auto';
+ paint();
+}
+function checkLabel(s){
+ if(conflicts.has(s.id))return '核验记录有差异，已暂停推荐。';
+ return cleared.has(s.id)?'本次核验表中地址和人均均标为一致。':'地址和人均尚未全部核实。';
+}
+if(window!==window.parent){
+ $('reviewFilter').hidden=false;
+ $('verifiedOnly').onchange=()=>{mode='auto';paint()};
+ window.refreshReview=refreshReview;
+}
+function foodMatch(s){
+ const f=p.features[s.id];if(!f.wanted?.length)return '原句未识别出明确食材或类型，按模型品类计分。';
+ return '需求包含 '+esc(f.wanted.join('、'))+'。代表菜与品类匹配 '+f.found.length+' / '+f.wanted.length+' 项'+(f.found.length?'（'+esc(f.found.join('、'))+'）':'')+'。';
+}
+function rank(){
+ p=Q[+$('profile').value];b=+$('budget').value;h=+$('heat').value;
+ if(!Number.isFinite(b)||b<1||b>2000)b=0;
+ rows=S.filter(s=>!($('noDessert').checked&&D.prefs.excludeTypes.includes(s.type))&&eligible(s)&&s.price<=b&&s.heat<=h&&(!$('zone').value||s.zone===$('zone').value)).map(s=>{
+  const f=p.features[s.id];
+  const category=['不限',s.type].includes(p.exp.kind)?1:0;
+  const food=f.wanted?.length?f.found.length/f.wanted.length:category;
+  const parts=[52*Math.max(0,.6*f.plain+.4*f.rich),13*Math.sqrt(f.match),17*(1-(h-s.heat)/3),10*food,8*(1-s.price/b)];
+  return {...s,parts,score:+parts.reduce((v,a)=>v+a,0).toFixed(6)}
+ }).sort((a,b)=>b.score-a.score||a.price-b.price||a.id.localeCompare(b.id));
+}
+function plan(){
+ if(mode==='walk')return C.walk.map(id=>allById[id]);
+ if(mode==='all'||!rows.length)return [];
+ let a=rows[0],profit=s=>s.score-5*dist(a,s);
+ let c=rows.slice(1).filter(s=>s.price+a.price<=b&&s.type!==a.type&&dist(a,s)<=2).sort((s,t)=>profit(t)-profit(s));
+ return c.length?[a,c[0]]:[a];
+}
+function choose(id,scroll=false){
+ cur=id;
+ detail();draw();document.querySelectorAll('.shop').forEach(el=>el.classList.toggle('focus',el.dataset.id===id));if(scroll)$('detail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function connect(el){el.querySelectorAll('[data-id]').forEach(btn=>{btn.onclick=()=>choose(btn.dataset.id,true);if(btn.tagName.toLowerCase()==='g')btn.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();btn.onclick()}}})}
+function basemap(pos,W,ht,scale,points){
+ const colors=['#c7dcbc','#dfddcf','#abcfd9','#8ebfcc','#fffef9','#fffefa','#fff2c9'],build=[],names=[],seen=new Set(),taken=[];
+ function far(x,y){return x>60&&x<W-52&&y>30&&y<ht-32&&points.every(t=>{let [u,v]=pos(t);return Math.hypot(u-x,v-y)>74})&&taken.every(([u,v])=>Math.hypot(u-x,v-y)>105)}
+ let rows=[];
+ for(let [c,n,p] of D.geo){
+  if(scale<.016)break;
+  if(scale<.12&&(c===1||c===4))continue;
+  let pts=p.map(([lon,lat])=>pos({lon,lat}));if(pts.every(v=>v[0]<-10)||pts.every(v=>v[0]>W+10)||pts.every(v=>v[1]<-10)||pts.every(v=>v[1]>ht+10))continue;
+  let path='M'+pts.map(v=>v.map(x=>Math.round(x*10)/10).join(',')).join('L');
+  if(c<3){build.push('<path d="'+path+'Z" fill="'+colors[c]+'" stroke="'+(c===1?'#d1cebf':'none')+'" stroke-width=".8"/>');continue}
+  let w=c===3?Math.max(3,Math.min(20,scale*32)):Math.min([0,0,0,0,6,12,17][c],Math.max([0,0,0,0,1.4,3,4][c],[0,0,0,0,4,7,10][c]*scale));
+  if(c>=4)build.push('<path d="'+path+'" stroke="#d6d6c8" fill="none" stroke-width="'+(w+1.8)+'"/>');
+  rows.push('<path d="'+path+'" stroke="'+colors[c]+'" fill="none" stroke-width="'+w+'"/>');
+  if(n&&n.length<=9&&c>=3&&c!==4)for(let i=1;i<pts.length;i++){let [x,y]=pts[i-1],[u,v]=pts[i],a=Math.atan2(v-y,u-x)*180/Math.PI; if(a>90)a-=180;if(a< -90)a+=180;
+    for(let f of [.5,.25,.75,.125,.875]){let m=x+(u-x)*f,z=y+(v-y)*f;
+      if(far(m,z)&&!seen.has(n)&&taken.length<(W<500?3:8)){taken.push([m,z]);seen.add(n);
+      names.push('<text transform="translate('+m+' '+z+') rotate('+a+')" text-anchor="middle" dy="4" fill="#54685c" font-size="12" font-weight="500" paint-order="stroke" stroke="#fcfaf2" stroke-width="3.5" stroke-linejoin="round">'+esc(n)+'</text>');break}}
+    if(seen.has(n))break;
+  }
+ }
+ return '<g stroke-linecap="round" stroke-linejoin="round">'+build.join('')+rows.join('')+names.join('')+'</g>';
+}
+
+
+function draw(){
+ const box=$('map'),width=Math.max(220,box.clientWidth);
+ let points=mode==='all'?S.slice():route.slice();
+ if(cur&&!points.some(s=>s.id===cur))points.push(allById[cur]);
+ if(!points.length){box.innerHTML='<div class="empty">当前没有可定位的候选。请调整条件或查看全部点位。</div>';return}
+ const ht=window.innerWidth<=660?330:392;
+ box.innerHTML=mapSvg(points,width,ht);
+ connect(box);
+}
+function mapSvg(points,W,ht,inset=false,area=''){
+ const high=W<540;
+ const segment=route.filter(a=>points.some(s=>a.id===s.id));
+ let mid=(arr)=>(Math.min(...arr)+Math.max(...arr))/2,
+ mx=mid(points.map(s=>s.lon)),my=mid(points.map(s=>s.lat)),fx=111320*Math.cos(my*Math.PI/180),fy=111320;
+ let scale=Math.min((W-(high?90:200))/Math.max(485,2*Math.max(...points.map(s=>Math.abs(s.lon-mx)*fx))),(ht-119)/Math.max(348,2*Math.max(...points.map(s=>Math.abs(s.lat-my)*fy))));
+ let pos=s=>[(s.lon-mx)*fx*scale+W/2,ht/2-(s.lat-my)*fy*scale], pad=high?13:16, bar=[10,20,50,100,200,500,1000,2000,5000,10000,20000].filter(v=>v*scale<W*.22).pop()||10;
+ let svg='<svg role="group" aria-label="'+esc(area)+'门店分布和游览顺序图" viewBox="0 0 '+W+' '+ht+'">'+basemap(pos,W,ht,scale,points)+'<g fill="'+C.color+'"><text x="21" y="27" font-size="12" font-weight="bold">北</text><path d="M27 32l-7 22 7-5 7 5Z"/><text x="16" y="'+(ht-26)+'" font-size="11">'+km(bar/1000)+'</text><path d="M16 '+(ht-21)+'v6h'+bar*scale+'v-6" fill="none" stroke="currentColor" stroke-width="2"/></g>';
+ let path=segment.map(s=>pos(s).join(',')).join(' '),leaders='',pins='';
+ if(segment.length>1)svg+='<polyline points="'+path+'" stroke="#fff" stroke-width="7" fill="none"/><polyline points="'+path+'" stroke="'+C.accent+'" stroke-dasharray="8 5" stroke-width="3" fill="none"/>';
+
+ // Pin positions come first so the later labels can avoid every marker.
+ const labels=[],pinsAt=[];
+ const allowed=(x,y)=>x>19&&x<W-19&&y>21&&y<ht-20&&!(x<53&&y<71)&&!(x<Math.max(92,bar*scale+39)&&y>ht-53)&&!(x>W-132&&y>ht-39);
+ points.sort((a,b)=>(b.id===cur)-(a.id===cur));
+ for(const s of points){
+  let [x,y]=pos(s),xx=x,yy=y;
+  for(let j=0;j<1000;j++){
+   const t=2.39996*j,d=5.3*Math.sqrt(j);
+   xx=x+d*Math.cos(t);yy=y+d*Math.sin(t);
+   if(allowed(xx,yy)&&pinsAt.every(m=>Math.hypot(m.xx-xx,m.yy-yy)>pad*2+4))break;
+  }
+  pinsAt.push({s,x,y,xx,yy});
+ }
+ function labelAt(s,xx,yy){
+  if(points.length>6||inset||high)return '';
+  const lw=s.short.length*14+20,hw=lw/2;
+  for(const [dx,dy] of [[0,35],[0,-35],[hw+24,0],[-hw-24,0],[hw,35],[-hw,35],[hw,-35],[-hw,-35],[0,67],[0,-67]]){
+   const tx=Math.max(hw+5,Math.min(W-hw-5,xx+dx)),ty=yy+dy;
+   if(ty<18||ty>ht-18||!allowed(tx-hw+16,ty)||!allowed(tx+hw-16,ty))continue;
+   if(pinsAt.some(m=>Math.abs(m.xx-tx)<hw+pad+4&&Math.abs(m.yy-ty)<pad+17))continue;
+   if(labels.some(([cx,cy,cw])=>Math.abs(cx-tx)<hw+cw+5&&Math.abs(cy-ty)<30))continue;
+   labels.push([tx,ty,hw]);
+   return '<rect x="'+(tx-hw)+'" y="'+(ty-13)+'" width="'+lw+'" height="26" rx="5" fill="#fffef9" stroke="#cacfc6"/><text x="'+tx+'" y="'+(ty+5)+'" text-anchor="middle" fill="'+C.color+'" font-size="14" font-weight="bold">'+esc(s.short)+'</text>';
+  }
+  return '';
+ }
+ for(const {s,x,y,xx,yy} of pinsAt){
+  const color=cur===s.id||segment.some(t=>t.id===s.id)?C.accent:C.color;
+  leaders+='<path stroke="'+color+'" stroke-opacity=".72" stroke-width="1.2" d="M'+x+' '+y+'L'+xx+' '+yy+'"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"/>';
+  const label=labelAt(s,xx,yy);
+ pins+='<g class="point" role="button" aria-label="'+esc(s.name)+'" tabindex="0" data-id="'+s.id+'"><title>'+esc(s.name)+'</title>'+label+'<circle cx="'+xx+'" cy="'+yy+'" r="'+pad+'" fill="'+color+'" stroke="'+(cur===s.id?'#ffcd68':'white')+'" stroke-width="3"/><text font-weight="700" fill="white" font-size="12" x="'+xx+'" y="'+(yy+4)+'" text-anchor="middle">'+s.id+'</text></g>'}
+ svg+=leaders+pins+'<text x="'+(W-12)+'" y="'+(ht-12)+'" font-size="11" fill="#53675b" text-anchor="end">GCJ-02　相对点位</text></svg>';
+ return svg;
+}
+function detail(){
+ let s=allById[cur],r=rows.find(x=>x.id===cur);if(!s){$('detail').style.display='none';return}
+ $('detail').style.display='';const a='https://uri.amap.com/marker?position='+s.lon+','+s.lat+'&name='+encodeURIComponent(s.name)+'&coordinate=gaode';
+ $('detail').innerHTML='<div><div class="tag">门店 '+s.id+'　'+esc(s.zone)+'　参考人均 '+s.price+' 元</div><h2>'+esc(s.name)+'</h2><p>'+esc(s.address)+'</p><p><b>'+esc(s.dish)+'</b>　'+esc(s.taste)+'</p><p class="muted">'+esc(s.story)+'</p><div class="actions">'+link(a,'在高德查看')+link(s.url,'门店资料')+s.more.map((x,i)=>link(x,'补充来源 '+(i+1))).join('')+'</div></div><div><div class="tag">点单提醒</div><p>'+esc(s.tip)+'</p>'+(r?'<div class="gauge">'+r.parts.map((n,i)=>'<span style="background:'+ [C.color,C.accent,'#ce9c31','#799c84','#82809d'][i]+';width:'+n+'%"></span>').join('')+'</div><div class="parts">'+r.parts.map((n,i)=>['语义','字面','辣度','食材/品类','预算余量'][i]+' '+n.toFixed(1)).join('　')+'</div>':'<b class="accent">此店不在当前筛选结果中</b>')+'<p class="small muted">'+esc(s.note)+'</p><p class="micro">'+checkLabel(s)+'辣度按代表菜估计，请下单前确认。</p><p class="micro">'+foodMatch(s)+'</p></div>';
+}
+
+function routeHint(total){
+ const left=b-total;
+ if(mode==='walk'){
+  return C.walkIntro;
+ }
+ if(!route.length)return '暂无可用路线。';
+ const basic=route.length>1?'从榜首出发，第二站选直线两公里内的另一品类。':'剩余预算或附近品类不足，建议只选这一家。';
+ const supply='出发前请确认营业时间和余量。';
+ return basic+supply+(left<=1?'预算较紧，请按现场菜单决定是否减项。':'');
+}
+function mapGuide(){
+ const box=$('guide');
+ if(mode==='all'){
+  box.innerHTML='<p>'+'全部点位按平台坐标相对投影。'+'密集处用引线连接编号和店址，点编号查看详情。</p>';
+  return;
+ }
+ const total=route.reduce((v,s)=>v+s.price,0);
+ const path=route.map((s,i)=>(i?'<span> → '+km(dist(route[i-1],s))+' → </span>':'')+'<button class="step" data-id="'+s.id+'">'+s.id+' '+esc(s.short)+'</button>').join('');
+ const reserve=Math.round((b-total)*100)/100;
+ const price=total?'<b>约 '+total+' 元 / 人</b><span class="reserve'+(reserve<=1?' tight':'')+'">预算余 '+reserve+' 元</span>':'';
+ box.innerHTML='<div class="path">'+path+price+'</div><p>'+esc(routeHint(total))+'</p>';
+ connect(box);
+}
+
+function paint(){
+ if(mode==='walk'&&C.walk.some(id=>!eligible(allById[id])))mode='auto';rank();route=plan();cur=route[0]?.id||rows[0]?.id||(mode==='all'?S[0].id:null);
+ $('brief').innerHTML='<b>'+esc(p.text)+'</b> '+(b?'当前筛选为 '+b+' 元以内，'+H[h]+'及以下。':'请输入 1 到 2000 元之间的预算。')+'<span class="pending">'+(strictMode()?'仅推荐本次核验表中两项一致的门店':cleared.size?'核验状态见门店详情 · 人均为历史参考':'门店地址和价格待人工核验 · 人均为历史参考')+'</span>';
+ $('ranktitle').textContent='口味匹配 · '+rows.length+' 家';
+ $('list').innerHTML=rows.map(s=>'<button data-id="'+s.id+'" class="shop '+(s.id===cur?'focus':'')+'"><div class="row"><span class="pin">'+s.id+'</span><h3>'+esc(s.short)+'</h3><span class="score">'+s.score.toFixed(1)+'</span></div><p>'+esc(s.dish)+'</p><p class="micro">'+esc(s.zone)+'　'+H[s.heat]+'　参考人均 <b class="price">'+s.price+' 元</b></p></button>').join('')||'<p class="empty">'+(strictMode()?'当前没有符合条件且两项已核实的门店。请先到核验记录页填写真实依据。':'没有符合条件的门店。可提高预算、调整辣度或切换片区。')+'</p>';
+ $('list').scrollTop=0;connect($('list'));['walk','all','auto'].forEach(k=>{$(k).className=k===mode?'on':'';$(k).setAttribute('aria-pressed',k===mode)});
+ $('maptitle').textContent=mode==='walk'?'主题路线':mode==='auto'?'预算内建议':'全部 '+S.length+' 处';
+ mapGuide();draw();detail()
+}
+$('noDessert').onchange=()=>{mode='auto';paint()};
+function preset(first=false,compare=false){$('noDessert').checked=!compare&&+$('profile').value===0;let q=Q[+$('profile').value];$('budget').value=q.budget;$('heat').value=q.heat;$('zone').value='';mode=compare?'walk':'auto';paint()}
+$('profile').onchange=()=>preset();$('reset').onclick=()=>{$('profile').value=0;preset(true)};
+['budget','heat','zone'].forEach(k=>$(k).oninput=()=>{mode='auto';paint()});['walk','auto','all'].forEach(k=>$(k).onclick=()=>{if(k==='walk'){$('profile').value=0;preset(true,true)}else{mode=k;paint()}});
+$('chapter').textContent=C.chapter;$('culture').textContent=D.vision.culture.replaceAll(',','，');
+$('stories').innerHTML=C.culture.slice(0,3).map((v,i)=>'<article><div class="tag">0'+(i+1)+'</div><p>'+esc(v.details)+'</p>'+link(v.url,v.title)+'</article>').join('');
+$('refs').innerHTML=C.culture.map(t=>'<p class="small" style="margin-top:10px">'+esc(t.date)+'　'+link(t.url,t.title)+'</p>').join('');
+$('stats').innerHTML='<table><thead><tr><th>排序方式</th><th>首位命中</th><th>前三命中</th><th>nDCG@3</th><th>违反约束</th></tr></thead><tbody>'+D.stats.map(x=>'<tr><td>'+esc(x.method)+'</td><td>'+Math.round(Q.length*x.top1)+'/'+presetCount+'</td><td>'+Math.round(Q.length*x.hit3)+'/'+presetCount+'</td><td>'+x.ndcg3.toFixed(3)+'</td><td>'+x.violations+'</td></tr>').join('')+'</tbody></table>';
+$('foot').textContent='资料查阅 '+C.accessed+'　/　Qwen3-VL 2B 图文处理与 Qwen3-Embedding 0.6B 向量匹配。网页读取本地计算结果，支持离线筛选。';
+if(location.protocol==='http:'&&location.hostname==='127.0.0.1'){
+ $('newq').style.display='flex';
+ $('newq').onsubmit=async (event)=>{
+  event.preventDefault();$('ask').disabled=true;$('message').textContent='本机正在计算…';
+  try{
+   let body=JSON.stringify({text:$('newtext').value.trim(),budget:+$('budget').value,heat:+$('heat').value});
+   let response=await fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},body});
+   let q=await response.json();if(!response.ok||!q.features)throw Error(q.error||'请确认本机模型可用');
+   if(Q.length===presetCount)$('profile').add(new Option('自定义口味',String(presetCount)));
+   $('noDessert').checked=/不吃甜|不想吃甜|不要甜|不喝甜/.test(q.text);Q[presetCount]=q;$('profile').value=String(presetCount);$('budget').value=q.budget;$('heat').value=q.heat;
+   mode='auto';paint();$('message').textContent=q.exp.fallback?'改写未完成，已用原句向量计算。':'计算完成，输入仅在本次会话中使用。'
+  }catch(e){$('message').textContent=e.message}
+  finally{$('ask').disabled=false}
+ }
+}
+window.addEventListener('resize',draw);preset(true);
+</script><script>
+if(location.protocol==='file:'){
+ const verifyLink=document.querySelector('a[href="verify.html"]');
+ if(verifyLink){
+  verifyLink.href=URL.createObjectURL(new Blob([@@VERIFY@@],{type:'text/html;charset=utf-8'}));
+  verifyLink.target='_blank';verifyLink.rel='noopener';
+ }
+}
+</script></body></html>
