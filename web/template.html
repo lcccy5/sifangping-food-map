@@ -46,7 +46,7 @@ header{display:grid;grid-template-columns:44% 56%;background:var(--main);color:#
 <input aria-label="新口味" id="newtext" required maxlength="200" placeholder="写下口味，例如想吃有锅气的炒粉。预算和辣度以上方为准" style="flex:1;min-width:210px;padding:9px 12px;border-radius:5px;border:1px solid #ccc">
 <button class="btn primary" style="width:auto" id="ask">本地模型推荐</button><span role="status" id="message" class="micro"></span></form>
 <div class="micro" style="margin:0 0 10px"><label style="color:var(--main);font-weight:bold;cursor:pointer"><input type="checkbox" id="noDessert" checked> 应用默认品类排除条件</label>　请按实际菜单确认菜品及配料。</div>
-<div id="reviewFilter" hidden style="margin-bottom:9px;font-size:13px;color:#395951"><label style="cursor:pointer"><input type="checkbox" id="verifiedOnly"> 仅推荐人工核验两项一致的店</label>　<span id="verifiedCount"></span>　<span>本页与核验表联动，全部点位仍供查阅。</span></div>
+<div id="reviewFilter" hidden style="margin-bottom:9px;font-size:13px;color:#395951"><label style="cursor:pointer"><input type="checkbox" id="verifiedOnly"> 仅推荐人工核对资料两项一致的店</label>　<span id="verifiedCount"></span>　<span>本页与核验表联动，全部点位仍供查阅。</span></div>
 <div class="notice" id="brief" aria-live="polite"></div>
 <div class="board">
 <section class="panel"><div class="row bar"><h2 id="maptitle">美食路线</h2><div class="switch"><button id="walk">主题路线</button><button id="auto">按预算组合</button><button id="all">全部点位</button></div></div>
@@ -70,7 +70,7 @@ Q.forEach((q,i)=>$('profile').add(new Option(q.label+'　'+q.budget+' 元 / '+H[
 [...new Set(S.map(s=>s.zone))].forEach(z=>$('zone').add(new Option(z,z)));
 function dist(s,t){const r=Math.PI/180;return 12742*Math.asin(Math.sqrt(Math.sin((s.lat-t.lat)*r/2)**2+Math.cos(s.lat*r)*Math.cos(t.lat*r)*Math.sin((s.lon-t.lon)*r/2)**2))}
 const km=d=>d<1?Math.round(d*1000)+' 米':d.toFixed(1)+' 公里';
-let cleared=new Set(),conflicts=new Set();
+let cleared=new Set(D.reviewed||[]),conflicts=new Set();
 const strictMode=()=>$('verifiedOnly').checked;
 const eligible=s=>!conflicts.has(s.id)&&(!strictMode()||cleared.has(s.id));
 function refreshReview(summary){
@@ -81,7 +81,7 @@ function refreshReview(summary){
 }
 function checkLabel(s){
  if(conflicts.has(s.id))return '核验记录有差异，已暂停推荐。';
- return cleared.has(s.id)?'本次核验表中地址和人均均标为一致。':'地址和人均尚未全部核实。';
+ return cleared.has(s.id)?'核验表中的地址和参考人均一致。未核实当日实付。':'地址和人均尚未全部核实。';
 }
 if(window!==window.parent){
  $('reviewFilter').hidden=false;
@@ -224,7 +224,7 @@ function mapGuide(){
 
 function paint(){
  if(mode==='walk'&&C.walk.some(id=>!eligible(allById[id])))mode='auto';rank();route=plan();cur=route[0]?.id||rows[0]?.id||(mode==='all'?S[0].id:null);
- $('brief').innerHTML='<b>'+esc(p.text)+'</b> '+(b?'当前筛选为 '+b+' 元以内，'+H[h]+'及以下。':'请输入 1 到 2000 元之间的预算。')+'<span class="pending">'+(strictMode()?'仅推荐本次核验表中两项一致的门店':cleared.size?'核验状态见门店详情 · 人均为历史参考':'门店地址和价格待人工核验 · 人均为历史参考')+'</span>';
+ $('brief').innerHTML='<b>'+esc(p.text)+'</b> '+(b?'当前筛选为 '+b+' 元以内，'+H[h]+'及以下。':'请输入 1 到 2000 元之间的预算。')+'<span class="pending">'+(strictMode()?'仅推荐本次核验表中两项一致的门店':cleared.size?'已核对资料见详情 · 平台人均仅供参考':'门店地址和价格待人工核验 · 人均为历史参考')+'</span>';
  $('ranktitle').textContent='口味匹配 · '+rows.length+' 家';
  $('list').innerHTML=rows.map(s=>'<button data-id="'+s.id+'" class="shop '+(s.id===cur?'focus':'')+'"><div class="row"><span class="pin">'+s.id+'</span><h3>'+esc(s.short)+'</h3><span class="score">'+s.score.toFixed(1)+'</span></div><p>'+esc(s.dish)+'</p><p class="micro">'+esc(s.zone)+'　'+H[s.heat]+'　参考人均 <b class="price">'+s.price+' 元</b></p></button>').join('')||'<p class="empty">'+(strictMode()?'当前没有符合条件且两项已核实的门店。请先到核验记录页填写真实依据。':'没有符合条件的门店。可提高预算、调整辣度或切换片区。')+'</p>';
  $('list').scrollTop=0;connect($('list'));['walk','all','auto'].forEach(k=>{$(k).className=k===mode?'on':'';$(k).setAttribute('aria-pressed',k===mode)});

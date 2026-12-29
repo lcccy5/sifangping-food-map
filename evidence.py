@@ -24,6 +24,11 @@ def evaluate():
     if len(key)!=len(shops) or set(key)!={s['url'] for s in shops}:
         raise ValueError('候选名单有变，需重新摘录相应门店的来源字段。')
     rows=[compare(s,key[s['url']]) for s in shops]
+    from web_review import checked_rows, reviewed
+    completed=checked_rows()
+    for s,row in zip(shops,rows):
+        if reviewed(s,completed.get(s['id'])):
+            row['人工核验']='平台资料一致'
     table('results/evidence.csv',rows)
     print('逐店比对',len(rows),'家。优先复查地址', [r['编号'] for r in rows if r['地址处理'] in ('核对补写前缀','地址有编辑')])
     if any(r[f]!='相符' for r in rows for f in ['价格比对','店名比对','代表菜比对','坐标比对']):

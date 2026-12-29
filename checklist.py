@@ -27,6 +27,10 @@ def build(root: Path) -> Path:
     if paths.exists():
         snapshots={r['url']:r for r in json.loads(paths.read_text(encoding='utf-8-sig'))}
         payload=json.dumps(dict(shops=records,place=place,key=fingerprint,snapshots=snapshots),ensure_ascii=False).replace('<',r'\u003c')
+    from web_review import collect
+    fields=json.loads(payload)
+    fields['webEvidence']=collect(root,shops)
+    payload=json.dumps(fields,ensure_ascii=False).replace('<',r'\u003c')
     out = root / "verify.html"
     out.write_text(HTML.replace("@@DATA@@", payload), encoding="utf-8")
     return out
@@ -38,7 +42,7 @@ HTML = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>门店人工核验</title>
 <style>
 :root{--ink:#193b38;--muted:#546960;--jade:#106653;--rule:#d4dfd8;--rice:#f5f5ef;--rust:#913f1d}
@@ -101,20 +105,29 @@ nav button{padding:7px 2px;font-size:14px}#search{grid-column:span 2}#filter{pad
 .head{gap:6px 9px}h2{font-size:18px}.fact{flex-direction:column;align-items:flex-start;gap:4px}
 label :is(input,select,textarea){font-size:16px}
 }
+.capture{border-top:1px solid #cedbd4;display:grid;grid-template-columns:375px minmax(0,1fr);gap:18px;margin-top:10px;padding:14px 0 0;align-items:start}
+.capture>div{min-width:0}.capture b{font-size:14px;display:block;margin-bottom:5px;color:#11624d}
+.capture img{max-width:100%;height:auto;display:block;margin:3px 0}
+.capture p{font-size:14px;line-height:1.55;color:#45584f}.capture .refs{margin-top:6px;gap:4px 12px}
+.confirmOne{border-color:var(--jade);background:#edf6f2;margin-top:12px;font-size:14px;line-height:1.5;white-space:normal}
+article[data-done="yes"] .confirmOne{display:none}
+article{scroll-margin-top:92px}.address{word-break:break-word}a{overflow-wrap:anywhere}
+@media(max-width:875px){.capture{grid-template-columns:minmax(0,1fr);gap:10px}.capture img{max-width:100%}}
+@media(max-width:760px){article{scroll-margin-top:150px}.confirmOne{width:100%}}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div><p id="place"></p><h1>门店人工核验</h1><p>逐家核对分店地址和人均消费。页面不会自动保存，离开前请导出 JSON。</p></div>
+ <div><p id="place"></p><h1>门店人工核验</h1><p>逐店核对分店地址和参考人均。若提供了对应的网页证据，程序比对和人工记录将分栏显示。离开前请导出 JSON。</p></div>
  <div class="count" aria-live="polite">已核 <strong id="done">0</strong> / <span id="total"></span> 家
  <progress id="progress" value="0" aria-label="核验完成进度"></progress><span id="sub"></span></div>
 </header>
 <details open>
 <summary>怎样记录一次核验</summary>
 <ol>
-<li>打开来源比对店名和分店，再查近期价目表、订单或到店记录。按实付金额除以用餐人数计算人均，单品价不能代替人均。</li>
-<li>地址与价格分别选择结论。两项均为“一致”或“有差异”，并写明日期和证据后才计入已核。有差异时须填实际值，缺少证据可选“无法核实”。</li>
+<li>逐家核对主来源或留存的网页截图。对照上方作业记录，有截图时可使用本店的确认按钮。仅核对平台资料，不代表到店、在营或当日实付。</li>
+<li>如有差异或看不清，请在下方分别选择。两项均为“一致”或“有差异”，并写明日期和证据后才计入已核。有差异时须填实际值，缺少证据可选“无法核实”。</li>
 <li>只写公开链接或脱敏编号，勿填姓名、电话或订单号。用 CSV 交表，用 JSON 备份续填。记录只在本页处理，不改写源数据。</li>
 </ol>
 </details>
@@ -150,7 +163,7 @@ label :is(input,select,textarea){font-size:16px}
 <script>
 'use strict';
 const $=s=>document.getElementById(s);
-const {shops,place,key,snapshots={}}=JSON.parse($('data').textContent);
+const {shops,place,key,snapshots={},webEvidence={}}=JSON.parse($('data').textContent);
 const options=['待核','一致','有差异','无法核实'];
 const fields=['a','p','date','actual','amount','proof','memo'];
 const limits={a:10,p:10,date:10,actual:300,amount:12,proof:1000,memo:1000};
@@ -209,7 +222,7 @@ const cards=shops.map(s=>{
   if(snap){
     const extra=document.createElement('details');
     const sum=document.createElement('summary');sum.textContent='核对原始字段与定位';extra.append(sum);
-    const p=document.createElement('p');p.textContent='资料摘录（'+snap.accessed+'）　'+snap.name+'　'+snap.address+'　人均 '+snap.price+' 元。平台原址可能不含行政区前缀。此处仅作对照，仍须人工确认。';extra.append(p);
+    const p=document.createElement('p');p.textContent='平台原文（'+snap.accessed+'）　'+snap.name+'　'+snap.address+'　人均 '+snap.price+' 元。平台原址可能不含行政区前缀。人均为用户反馈，仅供估算。';extra.append(p);
     source(extra,'https://uri.amap.com/marker?position='+snap.coord.lon+','+snap.coord.lat+'&name='+encodeURIComponent(s.name)+'&coordinate=gaode','对照地图');
     item('.note').after(extra);
   }
@@ -219,6 +232,54 @@ const cards=shops.map(s=>{
   for(const k of ['a','p'])for(const label of options)inputs[k].add(new Option(label,label));
   inputs.date.max=today();
   for(const x of Object.values(inputs))x.autocomplete='off';
+const e=webEvidence[s.id];
+  if(e && e.url===s.url && e.name===s.name && e.fullAddress===s.address && e.averagePrice===s.price){
+    const box=document.createElement('section');
+    box.className='capture';
+    const pics=document.createElement('div');
+    const info=document.createElement('div');
+    const cap=document.createElement('b');
+    cap.textContent='原始网页截图 · '+e.at.slice(0,10);
+    pics.append(cap);
+    for(const [i,v] of e.clips.entries()){
+      const pic=new Image();
+      pic.src='data:image/png;base64,'+v;
+      pic.alt=[e.name,'平台参考人均 '+e.averagePrice+' 元',e.address][i];
+      pic.width=e.widths[i];
+      pics.append(pic);
+    }
+    const badge=document.createElement('b');
+    badge.textContent='程序比对　地址相符 · 人均相符';
+    const txt=document.createElement('p');txt.textContent=e.observation;
+    const refs=document.createElement('div');refs.className='refs';
+    source(refs,e.url,'查看原页');
+    e.refs.forEach((v,i)=>source(refs,v,'旁证 '+(i+1)));
+    info.append(badge,txt,refs);
+    box.append(pics,info);
+    item('.fact').after(box);
+    item('.note').hidden=true;
+    const proof=e.url;
+    const note='人工对照平台截图，限资料中的地址和参考人均。未到店核价。';
+    inputs.proof.value=proof;
+    if(e.confirmedDate){
+      inputs.a.value='一致';inputs.p.value='一致';inputs.date.value=e.confirmedDate;inputs.memo.value=note;
+    }
+    const yes=document.createElement('button');yes.type='button';yes.className='confirmOne';
+    yes.textContent='我已逐项看过，本店地址和人均与截图一致';
+    yes.onclick=()=>{
+      if(inputs.a.value==='有差异'||inputs.p.value==='有差异'||inputs.actual.value.trim()||inputs.amount.value.trim()||(inputs.memo.value.trim()&&inputs.memo.value!==note)||inputs.proof.value!==proof){
+        message('请保留已有的证据和差异，在下方单独核对两个字段。',true);return;
+      }
+      inputs.a.value='一致';inputs.p.value='一致';inputs.date.value=today();inputs.memo.value=note;
+      inputs.a.dispatchEvent(new Event('input',{bubbles:true}));
+      const next=cards.find(c=>!c.row.hidden&&!status(c.s,read(c)).done);
+      if(next)next.row.scrollIntoView({block:'start'});
+      else $('msg').scrollIntoView({block:'center'});
+      message('已记录 '+s.id+' 的网页核对结果。离开前请导出 JSON 备份，CSV 可用作明细表。');
+    };
+    info.append(yes);
+  }
+
   $('list').append(row);
   return {s,row,inputs,label:item('.status'),hint:item('.hint')};
 });

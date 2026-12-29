@@ -63,11 +63,13 @@ def execute(mode=False,ask=None,budget=None,heat=None):
     for s in ranking[:5]: print(f"{s['id']} {s['name']}  参考人均{s['price']}元  匹配分{s['score']:.1f}  {s['tip']}")
     if not ranking:print('无符合条件的样本。')
     if ask:return
+    from web_review import checked_rows, reviewed
+    completed=checked_rows() if (ROOT/'data/check.csv').exists() else {}
     table('data/shops.csv',[{'编号':s['id'],'名称':s['name'],'详细地址':s['address'],'片区':s['zone'],
       '人均参考元':s['price'],'类别':s['type'],'代表菜':s['dish'],'估计辣度':HEAT[s['heat']],
       '口味特点':s['taste'],'点餐建议':s['tip'],'地方观察':s['story'],'经度GCJ02':s['lon'],'纬度GCJ02':s['lat'],
       '主来源':s['url'],'其他来源':' '.join(s['more']),'资料比对':s['note'],'查阅日':context['accessed'],
-      '人工核验':'待核'} for s in shops])
+      '人工核验':'平台资料一致' if reviewed(s,completed.get(s['id'])) else '待核'} for s in shops])
     table('data/excluded.csv',[{'门店':s['name'],'地址':s['address'],'排除原因':s['exclude'],'出处':s['url']} for s in excluded])
     checks=ROOT/'data/check.csv'
     if not checks.exists():
@@ -86,6 +88,7 @@ def execute(mode=False,ask=None,budget=None,heat=None):
     assert all(not r['violations'] for r in details)
     assert set(context['walk']).issubset({s['id'] for s in shops})
     x={'prefs':prefs,'geo':load('data/streets.json')['features'],'shops':shops,'profiles':profiles,'stats':summary,'ctx':context,'vision':cache['vision']}
+    x['reviewed']=[s['id'] for s in shops if reviewed(s,completed.get(s['id']))]
     safe=json.dumps(x,ensure_ascii=False,allow_nan=False).replace('<',r'\u003c')
     tpl=(ROOT/'web/template.html').read_text(encoding='utf8')
     html=tpl.replace('@@PAYLOAD@@',safe).replace('@@SCENE@@',base64.b64encode(pic).decode()).replace('@@TITLE@@',context['title'])
@@ -93,7 +96,7 @@ def execute(mode=False,ask=None,budget=None,heat=None):
     verify=(ROOT/'verify.html').read_text(encoding='utf-8-sig')
     html=html.replace('@@VERIFY@@',json.dumps(verify,ensure_ascii=False).replace('<',r'\u003c'))
     (ROOT/'index.html').write_text(html,encoding='utf8')
-    print('离线页面 index.html 已生成。所有人均、地址需另行人工复核。')
+    print('离线页面 index.html 已生成。网页核对状态见 data/check.csv。平台人均不能代替当日实付。')
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)

@@ -41,7 +41,7 @@ python demo.py --ollama
 | --- | --- |
 | [main.py](main.py) 和 [src/](src/) | 调用本机模型、处理数据、计算向量、排序与离线回测 |
 | [serve.py](serve.py) 和 [web/template.html](web/template.html) | 本机自由文本查询与互动地图 |
-| [checklist.py](checklist.py) 和 [evidence.py](evidence.py) | 记录人工核验，检查摘录与清洗表是否一致 |
+| [checklist.py](checklist.py)、[evidence.py](evidence.py) 和 [web_review.py](web_review.py) | 记录人工核验，检查摘录与清洗表是否一致 |
 | [factcheck.py](factcheck.py) 和 [extension.py](extension.py) | 比较有无资料、模拟来源冲突、补充需求与价格波动 |
 | [fieldwork.py](fieldwork.py) | 生成匿名盲评问卷与本地汇总工具 |
 
@@ -50,6 +50,7 @@ python demo.py --ollama
 真实门店数据仅限课程研究。公开仓库不包含个人信息、课程数据、用户反馈、问卷答卷、模型缓存或含这些信息的完整报告。**持有课程提交包的读者**可直接使用包内的 `project` 目录，或把其中的 `data/`、`assets/`、`results/` 复制到本仓库的本地工作副本。以下命令在有这些材料时使用。
 
 ~~~sh
+python web_review.py
 python checklist.py
 python main.py
 python extension.py
@@ -57,7 +58,9 @@ python evidence.py
 python fieldwork.py
 ~~~
 
-按顺序生成核验页、地图与七种方法的对照表、补充实验、来源字段比对表和盲评工具。公开模板移除了与个人反馈相关的文案。主指标包括首位命中、前三命中、nDCG@3 和约束违规次数。开发集用于检查规则的得失，不能用来估计当地居民满意度。自动比对也无法代替人工核实。
+第一条命令读取课程包内的 `data/web_capture.json`，对照原始网页字段和清洗表，生成 `results/web_review.csv`。程序在分店、网址和证据都能对应时关联记录。自动比对相符不会产生人工核验结论。人工记录只反映所核对资料的范围，平台人均不能当作当日实付。
+
+其余命令依次生成核验页、地图与七种方法的对照表、补充实验、来源字段比对表和盲评工具。公开模板移除了与个人反馈相关的文案。主指标包括首位命中、前三命中、nDCG@3 和约束违规次数。开发集用于检查规则的得失，不能用来估计当地居民满意度。自动比对也无法代替人工核实。
 
 重建模型缓存前请先备份本地结果。两个模型均安装完成后，用 `python main.py --refresh` 和 `python extension.py --refresh` 重算。`python factcheck.py`、`python extension.py --conflict` 分别运行字段对照和来源冲突实验。运行 `python serve.py` 后访问本机 127.0.0.1 的 8787 端口即可输入新的口味需求。
 
